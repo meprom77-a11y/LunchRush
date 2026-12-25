@@ -1,0 +1,53 @@
+/* LunchRush: real mobile layout overrides for phones and tablets */
+:root { font-family: Arial, "Noto Sans Thai", sans-serif; color:#493541; background:#fff8fb; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+* , *::before, *::after { box-sizing:border-box; }
+html, body, #root { width:100%; min-width:320px; min-height:100%; margin:0; }
+body { min-height:100vh; min-height:100dvh; overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
+.lunchrush-app { width:100%; min-height:100dvh; overflow-x:clip; }
+button,input,select,textarea { font:inherit; max-width:100%; }
+button { touch-action:manipulation; -webkit-appearance:none; appearance:none; cursor:pointer; }
+input,select,textarea { min-width:0; font-size:16px !important; }
+img,video,svg { max-width:100%; }
+main,section,article,header,footer,nav,p,h1,h2,h3,h4,span { overflow-wrap:anywhere; }
+.app-page { width:100% !important; margin-left:auto !important; margin-right:auto !important; min-width:0 !important; }
+.auth-screen { width:100%; min-height:100vh; min-height:100dvh; }
+.mobile-bottom-nav { position:fixed !important; inset:auto 0 0 0 !important; display:flex !important; width:100% !important; z-index:1000 !important; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.mobile-bottom-nav button { flex:1 1 0 !important; width:25% !important; min-width:0 !important; max-width:none !important; }
+@media (max-width:700px) {
+  body { font-size:14px; }
+  .app-page { max-width:100% !important; padding-left:14px !important; padding-right:14px !important; }
+  .auth-screen { align-items:flex-start !important; justify-content:center !important; padding:16px 12px calc(20px + env(safe-area-inset-bottom)) !important; overflow-y:auto !important; }
+  .auth-screen > div { max-width:460px !important; }
+  .auth-screen > div > div:last-child { padding:20px !important; border-radius:20px !important; }
+  .home-page header { align-items:center !important; flex-wrap:nowrap !important; gap:10px !important; margin-bottom:18px !important; }
+  .home-page header h1 { font-size:26px !important; }
+  .home-page header p { font-size:15px !important; }
+  .home-page section[role="button"] { padding:15px !important; gap:10px !important; }
+  .home-page section[role="button"] > div:first-child { flex:1 1 100% !important; }
+  .home-page section[role="button"] > button { width:100% !important; }
+  /* Store cards become a single, full-width vertical list on phones. */
+  .home-page [style*="grid-template-columns"] { grid-template-columns:minmax(0,1fr) !important; }
+  .home-page [style*="grid-template-columns"] > div { width:100% !important; min-width:0 !important; }
+  .shop-page [style*="grid-template-columns"], .cart-page [style*="grid-template-columns"] { grid-template-columns:minmax(0,1fr) !important; }
+  .app-page [style*="display: flex"] { min-width:0; }
+  .app-page [style*="overflowX"] { max-width:100% !important; overflow-x:auto !important; -webkit-overflow-scrolling:touch; }
+  .app-page input,.app-page select,.app-page textarea { width:100%; max-width:100%; }
+  .app-page button { min-height:44px; }
+  .mobile-bottom-nav { height:calc(72px + env(safe-area-inset-bottom)) !important; padding:6px max(5px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-right)) !important; gap:3px !important; }
+  .mobile-bottom-nav button { min-height:56px !important; padding:4px 2px !important; gap:4px !important; font-size:11px !important; border-radius:12px !important; white-space:nowrap; }
+  .mobile-bottom-nav button span { font-size:21px !important; }
+  /* Ensure content never hides behind the fixed navigation. */
+  .lunchrush-app { padding-bottom:calc(82px + env(safe-area-inset-bottom)); }
+  /* Full-screen food customizer on phones. */
+  [style*="position: 'fixed'"] { max-width:100vw; }
+  [style*="height: min(92dvh"] { width:100% !important; max-width:100% !important; height:92dvh !important; border-radius:20px 20px 0 0 !important; overflow-y:auto !important; }
+}
+@media (max-width:390px) {
+  .app-page { padding-left:11px !important; padding-right:11px !important; }
+  .home-page header h1 { font-size:23px !important; }
+  .mobile-bottom-nav button { font-size:10px !important; }
+}
+@media (min-width:701px) and (max-width:1024px) {
+  .app-page { max-width:900px !important; padding-left:22px !important; padding-right:22px !important; }
+  .home-page [style*="grid-template-columns"] { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
